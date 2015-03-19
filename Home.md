@@ -6,9 +6,16 @@ Once if you have a read access to the project, this program retrieves the projec
 
 This program runs on the node.js environment.
  
-## Issue repository
+## Supported repositories
 
-The version, v.0.1.0, supports only Jira. And it's tested against some specific Jira versions (5.x.x, 6.x,x).
+As of v.0.1.0, the program only supports Jira.
+
+### Jira
+
+As of v.0.1.0, the program is tested against the following Jira versions.
+
+* 5.x.x
+* 6.x,x
 
 # Architecture
 
