@@ -23,8 +23,33 @@ The version, v.0.1.0, supports only Jira. And it's tested against some specific 
 
 A scenario is a directed graph (digraph) of its scenes. A successor scene depends on its predecessor scenes.
 
-To back up is to play the scenario. To play it is to traverse its scene graph. On each scene in the course of traversal, the program collects the resources associated with the scene from the repository.
+To back up is to play the scenario. To play it is to traverse its scene graph. On each scene in the course of traversal, the program collects the resources associated with the scene from the repository. A successor scene needs information that is collected at its predecessor scenes.
 
 Different types of repositories (Jira, Trac, Redmine, Bitbucket, github, ...) have their own scenarios.
 
+## Scene
 
+A scene tells the program what resources are associated and how they can be collected.
+
+# Designs
+
+## Scene
+
+The scene description includes the following items.
+
+* id : identifier of the scene
+* press : dependencies (predecessor scenes) that should be run beforehand 
+* paths : parts of URLs. Paths to the resources in the repository. A dependent scene might need information from its predecessor scenes to construct this item.
+* method : HTTP(S) verb to call the REST API
+* resources : a converter which takes the response of the REST API call and transform it for persistence
+
+## Persistence
+
+A visit to each scene results in a file on a local file system. The file will be named after the ID of the scene.
+
+The collected resources will be stored as an array. And a resource is represented as
+
+    {
+        id : (String),
+        contents : (Object)
+    }
