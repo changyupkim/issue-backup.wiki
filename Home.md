@@ -6,7 +6,7 @@ Once if you have a read access to the project, this program retrieves the projec
 
 This program runs on the node.js environment.
  
-## (Issue) repository
+## Issue repository
 
 The version, v.0.1.0, supports only Jira. And it's tested against some specific Jira versions (5.x.x, 6.x,x).
 
@@ -16,7 +16,9 @@ The version, v.0.1.0, supports only Jira. And it's tested against some specific 
 * A _project_ data is represented in a set or resources.
 * A resource can be retrieved via REST APIs of the repository.
 
-A backup plays a scenario.
+* A backup process is described in a scenario.
+* A _scenario_ is a hierarchy of scenes.
+* A _scene_ describes how to get a type of resource from a repository.
 
 
 
