@@ -50,6 +50,6 @@ A visit to each scene results in a file on a local file system. The file will be
 The collected resources will be stored as an array. And a resource is represented as
 
     {
-        id : (String),
-        contents : (Object)
+        id : (String, URL of the resource),
+        contents : (Object, data of the resource)
     }
